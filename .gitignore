@@ -1,0 +1,65 @@
+# Ignorar arquivos específicos do Flask
+instance/
+.webassets-cache
+
+# Ignorar arquivos de ambiente
+.env
+.env.local
+.env.*.local
+
+# Ignorar arquivos de configuração sensíveis
+config.py
+secrets.py
+
+# Ignorar diretórios de dependências
+venv38/
+env/
+.venv/
+ENV/
+env.bak/
+venv38.bak/
+venv/
+
+# Ignorar arquivos de cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignorar arquivos de cache e logs
+*.log
+*.sqlite
+*.db
+*.sql
+*.sqlite3
+
+# Ignorar diretórios de build e distribuição
+build/
+dist/
+*.egg-info/
+.eggs/
+sdist/
+wheels/
+*.egg
+
+# Ignorar arquivos de IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# Ignorar arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Ignorar arquivos de teste
+.coverage
+htmlcov/
+.pytest_cache/
+tests/__pycache__/
+
+# Ignorar arquivos de migração (se usar Flask-Migrate ou similar)
+migrations/
+
+.rest

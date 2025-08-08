@@ -1,0 +1,45 @@
+# Ignorar diretórios de ambiente virtual
+venv/
+.venv/
+env/
+
+# Ignorar cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyc
+
+# Ignorar arquivos de desenvolvimento e IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Ignorar arquivos de configuração local
+.env
+.env.local
+.env.dev
+.env.prod
+
+# Ignorar arquivos do Git e versionamento
+.git/
+.gitignore
+.gitmodules
+
+# Ignorar arquivos de log e debug
+*.log
+logs/
+
+# Ignorar arquivos de sistema e temporários
+.DS_Store
+Thumbs.db
+docker-compose.override.yml
+
+# Ignorar arquivos de build e distribuição
+dist/
+build/
+*.egg-info/
+*.egg
+.coverage

@@ -1,0 +1,53 @@
+version: '3'
+
+services:
+  # O serviço 'app_base' será responsável por construir a imagem base
+  app_conn_base:
+    build: .
+    image: my_app.conn:latest # Define um nome e tag para a imagem que será construída
+
+  # redis:
+  #   image: redis:latest
+  #   container_name: redis
+  #   ports:
+  #     - "6379:6379" # Expõe a porta 6379 do Redis para acesso externo (opcional)
+  #   networks:
+  #     - flask_network
+
+  app_1:
+    image: my_app.conn:latest # Reutiliza a imagem construída pelo serviço 'app_base'
+    container_name: app_1
+    ports:
+      - "6001:6000"
+    depends_on:
+      - app_conn_base # Adiciona dependência para garantir que a imagem seja construída primeiro
+    networks:
+      - conn_network
+
+  app_2:
+    image: my_app.conn:latest # Reutiliza a mesma imagem
+    container_name: app_2
+    ports:
+      - "6002:6000"
+    depends_on:
+      - app_conn_base # Adiciona dependência para garantir que a imagem seja construída primeiro
+    networks:
+      - conn_network
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx_conn
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf # Monta o arquivo de configuração do servidor
+    depends_on:
+      - app_1
+      - app_2
+    networks:
+      - conn_network
+
+networks:
+  conn_network:
+    driver: bridge
